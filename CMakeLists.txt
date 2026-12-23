@@ -6,10 +6,23 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
-
 add_executable(${PROJECT_NAME} ${SOURCES})
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+    src/types
+)
 
 include(cmake/CPM.cmake)
 CPMAddPackage("gh:fmtlib/fmt#12.2.1")
 CPMAddPackage("gh:prevter/slic@1.0.1")
-target_link_libraries(${PROJECT_NAME} PRIVATE fmt slic)
+set(ASSIMP_WARNINGS_AS_ERRORS OFF)
+set(ASSIMP_BUILD_ALL_IMPORTERS_BY_DEFAULT OFF)
+set(ASSIMP_BUILD_STL_IMPORTER ON)
+set(ASSIMP_BUILD_3MF_IMPORTER ON)
+set(ASSIMP_BUILD_OBJ_IMPORTER ON)
+set(ASSIMP_BUILD_ALL_EXPORTERS_BY_DEFAULT OFF)
+set(ASSIMP_BUILD_STL_EXPORTER ON)
+set(ASSIMP_BUILD_3MF_EXPORTER ON)
+set(ASSIMP_BUILD_OBJ_EXPORTER ON)
+CPMAddPackage("gh:assimp/assimp@6.0.6")
+target_link_libraries(${PROJECT_NAME} PRIVATE fmt slic assimp)
