@@ -2,8 +2,23 @@
 
 #include "CLIArgs.hpp"
 
+#include <Eigen/Dense>
+
 
 class DataManager final {
+public:
+	struct MeshData final {
+		struct Triangle final {
+			Eigen::Vector3i indices;
+			Eigen::Vector3f normal;
+			float area;
+		};
+
+		std::vector<Eigen::Vector3f> vertices{};
+		std::vector<Triangle> triangles{};
+		float totalArea = 0.f;
+	};
+
 public:
 	static DataManager* get() noexcept {
 		static DataManager instance{};
@@ -24,9 +39,13 @@ private:
 	~DataManager() noexcept = default;
 
 public:
-	CLIArgs const& getArgs() noexcept { return *m_args; }
+	[[nodiscard]] CLIArgs const& getArgs() const noexcept { return *m_args; }
 	void setArgs(CLIArgs const& args) noexcept { m_args = &args; }
+	[[nodiscard]] MeshData& getMeshData() noexcept { return m_meshData; }
+	[[nodiscard]] std::string& getFormatID() noexcept { return m_formatID; }
 
 private: // Fields
+	MeshData m_meshData;
 	CLIArgs const* m_args;
+	std::string m_formatID;
 };

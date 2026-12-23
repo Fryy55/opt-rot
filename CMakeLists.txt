@@ -12,7 +12,9 @@ add_executable(${PROJECT_NAME} ${SOURCES})
 target_include_directories(${PROJECT_NAME} PRIVATE
     vendor
 
+    src/io
     src/types
+    src/utils
 )
 
 include(cmake/CPM.cmake)

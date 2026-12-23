@@ -1,3 +1,4 @@
 cmake/CPM.cmake linguist-vendored
 
 vendor/** linguist-vendored
+test/** linguist-vendored

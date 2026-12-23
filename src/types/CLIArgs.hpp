@@ -5,7 +5,7 @@
 
 struct CLIArgs final {
 	std::string_view input;
-	std::optional<std::string_view> output;
+	std::optional<std::string> output;
 
 	bool help = false;
 	bool overwrite = false;
