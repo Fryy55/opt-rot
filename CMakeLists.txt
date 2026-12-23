@@ -1,3 +1,4 @@
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 cmake_minimum_required(VERSION 3.16)
 
 project(opt-rot VERSION 1.0.0)
@@ -5,10 +6,12 @@ project(opt-rot VERSION 1.0.0)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp vendor/*.cpp)
 add_executable(${PROJECT_NAME} ${SOURCES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE
+    vendor
+
     src/types
 )
 
@@ -25,4 +28,6 @@ set(ASSIMP_BUILD_STL_EXPORTER ON)
 set(ASSIMP_BUILD_3MF_EXPORTER ON)
 set(ASSIMP_BUILD_OBJ_EXPORTER ON)
 CPMAddPackage("gh:assimp/assimp@6.0.6")
-target_link_libraries(${PROJECT_NAME} PRIVATE fmt slic assimp)
+CPMAddPackage("gl:libeigen/eigen#5.0.1")
+find_package(OpenMP REQUIRED)
+target_link_libraries(${PROJECT_NAME} PRIVATE fmt slic assimp eigen OpenMP::OpenMP_CXX)

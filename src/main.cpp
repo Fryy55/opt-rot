@@ -1,8 +1,6 @@
 #include "CLIArgs.hpp"
 #include "DataManager.hpp"
 
-#include <fmt/base.h>
-
 
 int main(int argc, char** argv) {
 	slic::ArgParser<CLIArgs> parser{ argc, argv };
