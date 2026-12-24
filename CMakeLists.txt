@@ -27,6 +27,9 @@ set(ASSIMP_BUILD_3MF_IMPORTER ON)
 set(ASSIMP_BUILD_OBJ_IMPORTER ON)
 set(ASSIMP_BUILD_ALL_EXPORTERS_BY_DEFAULT OFF)
 CPMAddPackage("gh:assimp/assimp@6.0.6")
+target_compile_options(assimp PRIVATE
+    $<$<COMPILE_LANGUAGE:CXX>:-include iostream>
+)
 CPMAddPackage("gl:libeigen/eigen#5.0.1")
 CPMAddPackage("gh:3MFConsortium/lib3mf@2.5.0")
 find_package(OpenMP REQUIRED)

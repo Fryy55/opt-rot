@@ -40,7 +40,7 @@ std::vector<Eigen::Vector3f> genCandidates() {
 	quickhull::QuickHull<float> qh;
 	std::vector<quickhull::Vector3<float>> qhPoints;
 	qhPoints.reserve(meshData.vertices.size());
-	for (const auto& v : meshData.vertices) {
+	for (auto& v : meshData.vertices) {
 		qhPoints.emplace_back(v.x(), v.y(), v.z());
 	}
 
