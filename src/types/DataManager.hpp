@@ -43,9 +43,13 @@ public:
 	void setArgs(CLIArgs const& args) noexcept { m_args = &args; }
 	[[nodiscard]] MeshData& getMeshData() noexcept { return m_meshData; }
 	[[nodiscard]] std::string& getFormatID() noexcept { return m_formatID; }
+	[[nodiscard]] std::string& getOutputString() noexcept { return m_outputString; }
+	[[nodiscard]] Eigen::Matrix3f& getResRotMtx() noexcept { return m_resRotMtx; }
 
 private: // Fields
 	MeshData m_meshData;
-	CLIArgs const* m_args;
 	std::string m_formatID;
+	std::string m_outputString;
+	Eigen::Matrix3f m_resRotMtx;
+	CLIArgs const* m_args;
 };

@@ -2,6 +2,7 @@
 #include "DataManager.hpp"
 #include "parse.hpp"
 #include "printError.hpp"
+#include "write.hpp"
 
 #include <filesystem>
 
@@ -31,20 +32,29 @@ int main(int argc, char** argv) {
 
 	fs::path inputPath{ args.input };
 	fs::path ext = inputPath.extension();
+	fs::path outputPath;
 	if (!args.output) {
 		if (args.overwrite)
-			args.output = args.input;
+			outputPath = args.input;
 		else
-			args.output = inputPath.parent_path()/"rot-"/inputPath.filename();
+			outputPath = inputPath.parent_path()/(u8"rot-" + inputPath.filename().u8string());
+	} else {
+		outputPath = args.output.value();
 	}
+
 	if (ext == ".stl")
 		dm->getFormatID() = "stlb";
 	else if (ext == ".3mf")
 		dm->getFormatID() = "3mf";
 	else if (ext == ".obj")
-		dm->getFormatID() = "obj";
+		dm->getFormatID() = "objnomtl";
 	else
 		printError("input file should specify a valid format in its extension (.stl/.3mf/.obj)");
+
+	auto u8OutStr = outputPath.u8string();
+	dm->getOutputString() = { reinterpret_cast<char*>(u8OutStr.data()), std::size(u8OutStr) };
+
+	write();
 
 	return 0;
 }

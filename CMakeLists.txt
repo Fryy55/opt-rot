@@ -1,4 +1,3 @@
-set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 cmake_minimum_required(VERSION 3.16)
 
 project(opt-rot VERSION 1.0.0)
@@ -31,5 +30,6 @@ set(ASSIMP_BUILD_3MF_EXPORTER ON)
 set(ASSIMP_BUILD_OBJ_EXPORTER ON)
 CPMAddPackage("gh:assimp/assimp@6.0.6")
 CPMAddPackage("gl:libeigen/eigen#5.0.1")
+CPMAddPackage("gh:3MFConsortium/lib3mf@2.5.0")
 find_package(OpenMP REQUIRED)
-target_link_libraries(${PROJECT_NAME} PRIVATE fmt slic assimp eigen OpenMP::OpenMP_CXX)
+target_link_libraries(${PROJECT_NAME} PRIVATE fmt slic assimp eigen OpenMP::OpenMP_CXX lib3mf)
