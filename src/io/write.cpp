@@ -111,7 +111,7 @@ void write() {
 	std::vector<Eigen::Vector3f> transformed(meshData.vertices.size());
 
 	for (std::size_t i = 0z; i < meshData.vertices.size(); ++i) {
-		transformed[i] = /*rotMtx */ meshData.vertices[i];
+		transformed[i] = rotMtx * meshData.vertices[i];
 		minPt = minPt.cwiseMin(transformed[i]);
 		maxPt = maxPt.cwiseMax(transformed[i]);
 	}

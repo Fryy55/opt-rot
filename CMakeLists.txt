@@ -12,6 +12,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     vendor
 
     src/io
+    src/orientation
     src/types
     src/utils
 )
@@ -25,9 +26,6 @@ set(ASSIMP_BUILD_STL_IMPORTER ON)
 set(ASSIMP_BUILD_3MF_IMPORTER ON)
 set(ASSIMP_BUILD_OBJ_IMPORTER ON)
 set(ASSIMP_BUILD_ALL_EXPORTERS_BY_DEFAULT OFF)
-set(ASSIMP_BUILD_STL_EXPORTER ON)
-set(ASSIMP_BUILD_3MF_EXPORTER ON)
-set(ASSIMP_BUILD_OBJ_EXPORTER ON)
 CPMAddPackage("gh:assimp/assimp@6.0.6")
 CPMAddPackage("gl:libeigen/eigen#5.0.1")
 CPMAddPackage("gh:3MFConsortium/lib3mf@2.5.0")
