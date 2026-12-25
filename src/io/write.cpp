@@ -105,7 +105,7 @@ void write() {
 	auto const& meshData = dm->getMeshData();
 	auto const& rotMtx = dm->getResRotMtx();
 
-	static constexpr float infF = std::numeric_limits<float>::infinity();
+	constexpr float infF = std::numeric_limits<float>::infinity();
 	Eigen::Vector3f minPt{ infF, infF, infF };
 	Eigen::Vector3f maxPt{ -infF, -infF, -infF };
 	std::vector<Eigen::Vector3f> transformed(meshData.vertices.size());

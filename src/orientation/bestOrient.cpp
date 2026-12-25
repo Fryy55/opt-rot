@@ -67,10 +67,10 @@ CandidateResult bestOrient(OrientConfig const& config) {
 		results[i] = res;
 	}
 
-	// 3. Normalize metrics across all candidates to [0, 1] (0 = best, 1 = worst)
+	// normalize metrics to [0, 1]
 	float maxOverhang = 1e-6f;
 	float maxContact = 1e-6f;
-	static constexpr float infF = std::numeric_limits<float>::infinity();
+	constexpr float infF = std::numeric_limits<float>::infinity();
 	float minH = infF;
 	float maxH = -infF;
 
