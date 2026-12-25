@@ -16,7 +16,6 @@ public:
 
 		std::vector<Eigen::Vector3f> vertices{};
 		std::vector<Triangle> triangles{};
-		float totalArea = 0.f;
 	};
 
 public:

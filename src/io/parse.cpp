@@ -12,7 +12,7 @@
 void parse() {
 	auto dm = DataManager::get();
 
-	Assimp::Importer importer{};;
+	Assimp::Importer importer{};
 	auto scene = importer.ReadFile(
 		std::string{ dm->getArgs().input },
 		aiProcess_Triangulate
@@ -69,7 +69,6 @@ void parse() {
 					cross.normalized(),
 					area
 				);
-				meshData.totalArea += area;
 			}
 		}
 		vertexOffset += mesh->mNumVertices;
