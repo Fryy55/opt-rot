@@ -84,11 +84,11 @@ int main(int argc, char** argv) {
 	}
 
 	if (ext == ".stl")
-		dm->getFormatID() = "stlb";
+		dm->getFormat() = DataManager::Format::STL;
 	else if (ext == ".3mf")
-		dm->getFormatID() = "3mf";
+		dm->getFormat() = DataManager::Format::tMF;
 	else if (ext == ".obj")
-		dm->getFormatID() = "objnomtl";
+		dm->getFormat() = DataManager::Format::OBJ;
 	else
 		printError("input file should specify a valid format in its extension (.stl/.3mf/.obj)");
 

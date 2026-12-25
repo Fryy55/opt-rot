@@ -18,6 +18,12 @@ public:
 		std::vector<Triangle> triangles{};
 	};
 
+	enum class Format : std::uint8_t {
+		STL,
+		tMF,
+		OBJ
+	};
+
 public:
 	static DataManager* get() noexcept {
 		static DataManager instance{};
@@ -41,14 +47,14 @@ public:
 	[[nodiscard]] CLIArgs const& getArgs() const noexcept { return *m_args; }
 	void setArgs(CLIArgs const& args) noexcept { m_args = &args; }
 	[[nodiscard]] MeshData& getMeshData() noexcept { return m_meshData; }
-	[[nodiscard]] std::string& getFormatID() noexcept { return m_formatID; }
+	[[nodiscard]] Format& getFormat() noexcept { return m_format; }
 	[[nodiscard]] std::string& getOutputString() noexcept { return m_outputString; }
 	[[nodiscard]] Eigen::Matrix3f& getResRotMtx() noexcept { return m_resRotMtx; }
 
 private: // Fields
 	MeshData m_meshData;
-	std::string m_formatID;
 	std::string m_outputString;
 	Eigen::Matrix3f m_resRotMtx;
 	CLIArgs const* m_args;
+	Format m_format;
 };

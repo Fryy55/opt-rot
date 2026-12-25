@@ -126,15 +126,24 @@ void write() {
 		v -= offset;
 
 	std::string& outPath = dm->getOutputString();
-	std::string& fmtId = dm->getFormatID();
+	auto fmt = dm->getFormat();
 
 
-	if (fmtId == "stlb") {
-		writeStl(transformed);
-	} else if (fmtId == "3mf") {
-		write3mf(transformed);
-	} else { // obj
-		writeObj(transformed);
+	switch (fmt) {
+		case DataManager::Format::STL:
+			writeStl(transformed);
+			break;
+
+		case DataManager::Format::tMF:
+			write3mf(transformed);
+			break;
+
+		case DataManager::Format::OBJ:
+			writeObj(transformed);
+			break;
+
+		default:
+			printError("unexpected format at file write");
 	}
 
 	fmt::println(fmt::fg(fmt::color::lime_green), "Written {}", outPath);
