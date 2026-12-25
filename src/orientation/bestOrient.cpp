@@ -14,7 +14,7 @@ CandidateResult bestOrient(OrientConfig const& config) {
 	auto candidates = genCandidates();
 	std::vector<CandidateResult> results(candidates.size());
 
-	// overhang if normal dot up < -cos(overhang_angle)
+	// overhang if normal dot up < -cos(overhangAngle)
 	float overhangCos = -std::cos(config.overhangAngleDeg * std::numbers::pi_v<float> / 180.0f);
 
 	#pragma omp parallel for schedule(dynamic)
