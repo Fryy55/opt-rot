@@ -15,7 +15,7 @@ CandidateResult bestOrient(OrientConfig const& config) {
 	std::vector<CandidateResult> results(candidates.size());
 
 	// overhang if normal dot up < -cos(overhangAngle)
-	float overhangCos = -std::cos(config.overhangAngleDeg * std::numbers::pi_v<float> / 180.0f);
+	float overhangCos = -std::cos(config.overhangAngleDeg * std::numbers::pi_v<float> / 180.f);
 
 	#pragma omp parallel for schedule(dynamic)
 	for (std::size_t i = 0z; i < candidates.size(); ++i) {
@@ -34,8 +34,8 @@ CandidateResult bestOrient(OrientConfig const& config) {
 		}
 		res.rawHeight = zMax - zMin;
 
-		float overhangArea = 0.0f;
-		float contactArea = 0.0f;
+		float overhangArea = 0.f;
+		float contactArea = 0.f;
 
 		for (auto& tri : meshData.triangles) {
 			float dot = tri.normal.dot(up);
@@ -85,7 +85,7 @@ CandidateResult bestOrient(OrientConfig const& config) {
 	for (auto& r : results) {
 		float supports = r.rawOverhangArea / maxOverhang;
 		float height = (r.rawHeight - minH) / hSpan;
-		float contact = 1.0f - (r.rawContactArea / maxContact);
+		float contact = 1.f - (r.rawContactArea / maxContact);
 
 		r.finalScore = (
 			config.weightSupports * supports
