@@ -7,10 +7,10 @@
 
 struct CandidateResult {
 	Eigen::Vector3f upVector;
-	float rawOverhangArea = 0.0f;
-	float rawHeight = 0.0f;
-	float rawContactArea = 0.0f;
-	float finalScore = 0.0f;
+	float rawOverhangArea = 0.f;
+	float rawHeight = 0.f;
+	float rawContactArea = 0.f;
+	float finalScore = 0.f;
 };
 
 
